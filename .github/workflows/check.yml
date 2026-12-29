@@ -41,3 +41,10 @@ jobs:
           trap 'kill "$server"' EXIT
           curl --retry 20 --retry-delay 2 --retry-connrefused -fsS http://127.0.0.1:8079/api/health
           npm run e2e
+      - name: Validate container and run a real search
+        working-directory: .
+        run: |
+          docker compose up --build --wait --wait-timeout 120
+          trap 'docker compose down' EXIT
+          curl -fsS http://127.0.0.1:8078/ | grep -q TraceOps
+          curl -fsS 'http://127.0.0.1:8078/api/search?q=POOL_TIMEOUT' | grep -q POOL_TIMEOUT

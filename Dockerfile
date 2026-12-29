@@ -11,7 +11,10 @@ WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 UV_LINK_MODE=copy
 COPY pyproject.toml uv.lock ./
 ARG PIP_INDEX_URL=https://pypi.org/simple
-RUN pip install --no-cache-dir uv==0.10.8 && uv sync --frozen --no-dev --no-install-project
+RUN pip install --no-cache-dir uv==0.10.8 \
+    && uv export --frozen --no-emit-project --no-dev -o requirements.txt \
+    && uv venv \
+    && uv pip sync --no-config --index-url "$PIP_INDEX_URL" --require-hashes requirements.txt
 COPY scripts/fetch_encoder.py scripts/downloads.py scripts/
 COPY models/ models/
 ARG HF_ENDPOINT=https://huggingface.co
