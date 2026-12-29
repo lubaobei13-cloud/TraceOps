@@ -1,0 +1,163 @@
+{
+  "bm25": {
+    "n": 36,
+    "hit1": 29,
+    "hit3": 35,
+    "mrr3": 0.8843,
+    "median_ms": 24.86,
+    "kept": 34,
+    "rejected": 8,
+    "unanswerable": 8,
+    "non_top1": [
+      {
+        "q": "POOL_TIMEOUT",
+        "expected": "支付接口超时与连接池耗尽",
+        "rank": 2
+      },
+      {
+        "q": "某个缓存键被大量并发读取怎么办",
+        "expected": "Redis 热键与流量倾斜",
+        "rank": 2
+      },
+      {
+        "q": "队列里来不及处理的消息越来越多",
+        "expected": "Kafka 消费积压",
+        "rank": 2
+      },
+      {
+        "q": "如何跟踪同一请求经过的多个微服务",
+        "expected": "链路追踪与日志关联",
+        "rank": 3
+      },
+      {
+        "q": "事后分析报告应该写什么",
+        "expected": "故障复盘模板",
+        "rank": null
+      },
+      {
+        "q": "如何识别占着连接不释放的长事务",
+        "expected": "支付接口超时与连接池耗尽",
+        "rank": 2
+      },
+      {
+        "q": "上线后灰度流量失败比例比老版本高",
+        "expected": "灰度发布回退条件",
+        "rank": 2
+      }
+    ]
+  },
+  "dense": {
+    "n": 36,
+    "hit1": 24,
+    "hit3": 30,
+    "mrr3": 0.7407,
+    "median_ms": 26.29,
+    "kept": 30,
+    "rejected": 8,
+    "unanswerable": 8,
+    "non_top1": [
+      {
+        "q": "POOL_TIMEOUT",
+        "expected": "支付接口超时与连接池耗尽",
+        "rank": null
+      },
+      {
+        "q": "遇到 RATE_LIMITED 应该什么时候重试",
+        "expected": "网关限流与 HTTP 429",
+        "rank": 3
+      },
+      {
+        "q": "新版本只放量了一部分，什么时候需要撤回",
+        "expected": "灰度发布回退条件",
+        "rank": null
+      },
+      {
+        "q": "某个缓存键被大量并发读取怎么办",
+        "expected": "Redis 热键与流量倾斜",
+        "rank": 2
+      },
+      {
+        "q": "一批 key 同一秒过期，数据库压力飙升",
+        "expected": "缓存雪崩与集中失效",
+        "rank": 2
+      },
+      {
+        "q": "队列里来不及处理的消息越来越多",
+        "expected": "Kafka 消费积压",
+        "rank": null
+      },
+      {
+        "q": "CONSUMER_LAG",
+        "expected": "Kafka 消费积压",
+        "rank": null
+      },
+      {
+        "q": "为什么一直 REBALANCE_IN_PROGRESS",
+        "expected": "消费组频繁再均衡",
+        "rank": null
+      },
+      {
+        "q": "事后分析报告应该写什么",
+        "expected": "故障复盘模板",
+        "rank": null
+      },
+      {
+        "q": "如何识别占着连接不释放的长事务",
+        "expected": "支付接口超时与连接池耗尽",
+        "rank": 2
+      },
+      {
+        "q": "扩容消费者的数量可以超过分区数吗",
+        "expected": "Kafka 消费积压",
+        "rank": 2
+      },
+      {
+        "q": "如何给进程重启前的内存异常留证",
+        "expected": "容器 OOMKilled 与内存泄漏",
+        "rank": 3
+      }
+    ]
+  },
+  "hybrid": {
+    "n": 36,
+    "hit1": 30,
+    "hit3": 34,
+    "mrr3": 0.8889,
+    "median_ms": 27.62,
+    "kept": 34,
+    "rejected": 8,
+    "unanswerable": 8,
+    "non_top1": [
+      {
+        "q": "POOL_TIMEOUT",
+        "expected": "支付接口超时与连接池耗尽",
+        "rank": 2
+      },
+      {
+        "q": "新版本只放量了一部分，什么时候需要撤回",
+        "expected": "灰度发布回退条件",
+        "rank": 2
+      },
+      {
+        "q": "队列里来不及处理的消息越来越多",
+        "expected": "Kafka 消费积压",
+        "rank": null
+      },
+      {
+        "q": "事后分析报告应该写什么",
+        "expected": "故障复盘模板",
+        "rank": null
+      },
+      {
+        "q": "如何识别占着连接不释放的长事务",
+        "expected": "支付接口超时与连接池耗尽",
+        "rank": 2
+      },
+      {
+        "q": "如何给进程重启前的内存异常留证",
+        "expected": "容器 OOMKilled 与内存泄漏",
+        "rank": 2
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+[project]
+name = "traceops"
+version = "1.0.0"
+description = "Evidence-first incident assistant with hybrid retrieval and a reviewable LangGraph workflow"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "fastapi>=0.116,<1",
+  "uvicorn>=0.34,<1",
+  "httpx>=0.28,<1",
+  "python-multipart>=0.0.20,<1",
+  "python-dotenv>=1,<2",
+  "pypdf>=6,<8",
+  "numpy>=2,<3",
+  "onnxruntime>=1.21,<2",
+  "tokenizers>=0.21,<1",
+  "langgraph>=1.0,<2",
+  "langgraph-checkpoint-sqlite>=3,<5",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.12,<1", "reportlab>=4,<6"]
+
+[tool.ruff]
+line-length = 104
+
+[[tool.uv.index]]
+name = "tsinghua"
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

@@ -1,0 +1,17 @@
+services:
+  traceops:
+    build:
+      context: .
+      args:
+        REGISTRY: ${IMAGE_REGISTRY:-docker.io}
+        HF_ENDPOINT: ${HF_ENDPOINT:-https://huggingface.co}
+    ports:
+      - "127.0.0.1:8078:8078"
+    environment:
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_MODEL: ${LLM_MODEL:-qwen-local}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+    volumes:
+      - workspace:/app/data
+volumes:
+  workspace:
